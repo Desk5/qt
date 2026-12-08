@@ -323,3 +323,20 @@ jobs:
       with:
         fail_on_unmatched_files: true
         files: qt6-${{github.ref_name}}-${{matrix.target}}.${{ runner.os == 'Windows' && 'zip' || 'tar.gz' }}
+
+  # One checksum file for all targets, so that consumers can pin a whole release with a single hash
+  checksums:
+    needs: [build]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - name: Upload SHA256SUMS
+      shell: bash
+      run: |
+        gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern 'qt6-*'
+        sha256sum qt6-* | tee SHA256SUMS
+        gh release upload "$GITHUB_REF_NAME" SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
