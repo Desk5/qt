@@ -54,7 +54,7 @@ jobs:
 
           - target: linux_x64
             runner: ubuntu-latest
-            container: ghcr.io/desk5/ubuntu18-buildenv:latest
+            container: ghcr.io/desk5/ubuntu18-buildenv@sha256:2fad17adf230791c724d6fde4f6f6b412c17c64d9967fab732a081f66a16cfe4 # v1
 
             cmake_args: "-DCMAKE_TOOLCHAIN_FILE=/tmp/gcc8.cmake"
             cmake_configs: 'Release'
